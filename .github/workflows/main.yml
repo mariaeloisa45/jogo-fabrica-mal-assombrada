@@ -1,0 +1,250 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+// ===== PROTÓTIPOS =====
+void menu_principal();
+void jogar();
+void entrada_fabrica(char nome[]);
+void corredor_maquinas(char nome[]);
+void sala_controle(char nome[]);
+void laboratorio_antigo(char nome[]);
+void game_over(char motivo[]);
+void final_vitoria(char nome[]);
+
+// ===== FUNÇÃO PRINCIPAL =====
+int main() {
+    menu_principal();
+    return 0;
+}
+
+// ===== MENU PRINCIPAL =====
+void menu_principal() {
+    int opcao;
+
+    do {
+        printf("\n████████████████████████████████████\n");
+        printf("█     FABRICA MAL ASSOMBRADA       █\n");
+        printf("█                                  █\n");
+        printf("█        _________                 █\n");
+        printf("█       |  _____  |                █\n");
+        printf("█       | |     | |   ☠ ☠ ☠        █\n");
+        printf("█       | |_____| |                █\n");
+        printf("█       |_________|                █\n");
+        printf("█                                  █\n");
+        printf("████████████████████████████████████\n");
+
+        printf("\n=== Fabrica Mal Assombrada ===\n");
+        printf("1 - Jogar\n");
+        printf("2 - Ver criadores\n");
+        printf("3 - Finalizar\n");
+        printf("Escolha: ");
+        scanf("%d", &opcao);
+
+        switch (opcao) {
+            case 1:
+                jogar();
+                break;
+            case 2:
+                printf("\nCriadores: Estudantes de Mecatronica - IFRN\n");
+                break;
+            case 3:
+                printf("\nEncerrando o jogo...\n");
+                break;
+            default:
+                printf("\nOpcao invalida!\n");
+        }
+    } while (opcao != 3);
+}
+
+// ===== INÍCIO DO JOGO =====
+void jogar() {
+    char nome[50];
+
+    printf("\nDigite seu nome: ");
+    scanf("%s", nome);
+
+    printf("\nBem-vindo(a), %s!\n", nome);
+    printf("Depois de ficar ate tarde no IFRN fazendo um trabalho...\n");
+    printf("Voce percebe uma fabrica antiga ao lado do campus com as luzes acesas.\n");
+    printf("Movido pela curiosidade, voce entra no local.\n");
+    printf("As portas se fecham atras de voce!\n");
+
+    entrada_fabrica(nome);
+}
+
+// ===== CENÁRIO 1 =====
+void entrada_fabrica(char nome[]) {
+    int escolha;
+
+    printf("\n        |||||||||||||||\n");
+    printf("        ||  FABRICA  ||\n");
+    printf("        ||  ANTIGA   ||\n");
+    printf("        |||||||||||||||\n");
+    printf("            ||  ||\n");
+    printf("   █████████||  ||█████████\n");
+
+    printf("\n--- Entrada da Fabrica ---\n");
+    printf("O ar esta pesado e voce sente um arrepio subindo pela espinha.\n");
+    printf("Em meio a solidão voce ouve sussurros dos antigos trabalhadores...\n");
+
+    printf("1 - Seguir pelo corredor escuro a esquerda\n");
+    printf("2 - Subir a escada enferrujada\n");
+    printf("Escolha: ");
+    scanf("%d", &escolha);
+
+    if (escolha == 1) {
+        corredor_maquinas(nome);
+    } else if (escolha == 2) {
+        sala_controle(nome);
+    } else {
+        printf("Opcao invalida!\n");
+        entrada_fabrica(nome);
+    }
+}
+
+// ===== CENÁRIO 2 =====
+void corredor_maquinas(char nome[]) {
+    int escolha;
+
+    printf("\n████████████████████████████\n");
+    printf("█   CORREDOR DAS MAQUINAS  █\n");
+    printf("█   [####]   [####]       █\n");
+    printf("█   [####]   [####]       █\n");
+    printf("█        ☠   ☠            █\n");
+    printf("████████████████████████████\n");
+
+    printf("\n--- Corredor das Maquinas ---\n");
+    printf("Percebendo sua precensa os espiritos se manifestam nas maquinas.\n");
+    printf("Voce lembra que ali ocorreram mortes por falta de EPI e EPC,e sabe que cada minuto ali pode custar sua vida.\n");
+
+    printf("1 - Correr desesperadamente\n");
+    printf("2 - Se esconder atras de uma maquina\n");
+    printf("Escolha: ");
+    scanf("%d", &escolha);
+
+    if (escolha == 1) {
+        game_over("Voce correu e caiu em um poço da fabrica.");
+    } else if (escolha == 2) {
+        sala_controle(nome);
+    } else {
+        printf("Opcao invalida!\n");
+        corredor_maquinas(nome);
+    }
+}
+
+// ===== CENÁRIO 3 =====
+void sala_controle(char nome[]) {
+    int escolha;
+
+    printf("\n██████████████████████████████\n");
+    printf("█   SALA DE CONTROLE          █\n");
+    printf("█  [####]  [##]   [#####]    █\n");
+    printf("█  [####]  [##]   [#####]    █\n");
+    printf("█        ( O )               █\n");
+    printf("██████████████████████████████\n");
+
+    printf("\n--- Sala de Controle ---\n");
+    printf("apos a escada sobre seus pes desabar e voce quase morrer voce encontra paineis antigos e avisos de seguranca ignorados.\n");
+    printf("Espiritos observam cada movimento seu.\n");
+
+    printf("1 - Apertar um botao vermelho piscando\n");
+    printf("2 - Usar o computador antigo\n");
+    printf("Escolha: ");
+    scanf("%d", &escolha);
+
+    if (escolha == 1) {
+        game_over("O sistema falha e o oxigenio acaba.");
+    } else if (escolha == 2) {
+        laboratorio_antigo(nome);
+    } else {
+        printf("Opcao invalida!\n");
+        sala_controle(nome);
+    }
+}
+
+// ===== CENÁRIO 4 =====
+void laboratorio_antigo(char nome[]) {
+    int escolha;
+
+    printf("\n████████████████████████████\n");
+    printf("█   LABORATORIO ANTIGO     █\n");
+    printf("█   📄📄      🔑           █\n");
+    printf("████████████████████████████\n");
+
+    printf("\n--- Laboratorio Antigo ---\n");
+    printf("Documentos encontrados no local revelam o motivo do incendio causado pela falta de seguranca.\n");
+    printf("Uma chave enferrujada esta sobre a mesa.\n");
+
+    printf("1 - Ler os documentos\n");
+    printf("2 - Pegar a chave\n");
+    printf("3 - Ignorar tudo e sair correndo\n");
+    printf("Escolha: ");
+    scanf("%d", &escolha);
+
+    if (escolha == 1) {
+        printf("\nVoce descobre como desligar o sistema da fabrica.\n");
+        final_vitoria(nome);
+    } 
+    else if (escolha == 2) {
+        final_vitoria(nome);
+    } 
+    else if (escolha == 3) {
+        game_over("Um alarme espiritual foi ativado!");
+    } 
+    else {
+        printf("Opcao invalida!\n");
+        laboratorio_antigo(nome);
+    }
+}
+
+// ===== GAME OVER =====
+void game_over(char motivo[]) {
+    int opcao;
+
+    printf("\n████████████████████████\n");
+    printf("█      GAME OVER       █\n");
+    printf("█        ☠ ☠ ☠         █\n");
+    printf("████████████████████████\n");
+
+    printf("\n=== GAME OVER ===\n");
+    printf("Motivo: %s\n", motivo);
+
+    printf("\n1 - Jogar novamente\n");
+    printf("2 - Sair\n");
+    scanf("%d", &opcao);
+
+    if (opcao == 1) {
+        jogar();
+    } else {
+        printf("Fim do jogo.\n");
+        exit(0);
+    }
+}
+
+// ===== FINAL VENCEDOR =====
+void final_vitoria(char nome[]) {
+    int opcao;
+
+    printf("\n████████████████████████████\n");
+    printf("█         VITORIA          █\n");
+    printf("█        \\o/               █\n");
+    printf("█         |                █\n");
+    printf("█        / \\               █\n");
+    printf("████████████████████████████\n");
+
+    printf("\n=== VITORIA ===\n");
+    printf("Parabens, %s!\n", nome);
+    printf("Voce sobrevivel e conseguiu escapa, mas lembre-se a curiosidade matou o gato da proxima vez talvez voce não escaparia.\n");
+
+    printf("\n1 - Jogar novamente\n");
+    printf("2 - Sair\n");
+    scanf("%d", &opcao);
+
+    if (opcao == 1) {
+        jogar();
+    } else {
+        printf("Fim do jogo.\n");
+        exit(0);
+    }
+}
